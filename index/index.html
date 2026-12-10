@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURA | أورا للأزياء العصرية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style/style.css" />
+</head>
+
+<body>
+
+    <!-- شريط العروض (بيتحكم فيه الأدمن) -->
+    <div class="offer-banner" id="offerBanner" style="display: none;"></div>
+
+    <!-- الهيدر -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">AURA<span>.</span></div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن هودي، جاكيت، تيشيرت..." autocomplete="off" />
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <div class="nav-actions">
+                <a href="admin.html" class="cart-btn admin-link" id="adminLink" style="display: none;">لوحة التحكم</a>
+                <button class="cart-btn" id="authBtn">تسجيل الدخول</button>
+                <button class="cart-btn" id="wishlistFilterBtn">
+                    <span>المفضلة</span>
+                    <span class="cart-badge" id="wishCount">0</span>
+                </button>
+                <button class="cart-btn" id="openCartBtn">
+                    <span>السلة</span>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="cart-btn" id="openTrackBtn">تتبع طلبك</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- غلاف موحد للمقدمة ومنطقة العرض التفاعلي -->
+    <div class="hero-universe" id="heroUniverse">
+        <!-- الواجهة الرئيسية (Hero) -->
+        <section class="hero">
+        <div class="container hero-content">
+            <span class="hero-tag">تشكيلة شتاء 2026</span>
+            <h1>أسلوبك بيعبّر عنك.. <br /> <span>بفخامة وبساطة</span></h1>
+            <p>قطع ستريت وير بخامات قطنية فاخرة وتصميمات عصرية تناسب كل يوم.</p>
+            <a href="#products" class="btn-primary">تصفح المنتجات</a>
+        </div>
+    </section>
+
+    <!-- منطقة العرض التفاعلي (Showcase) -->
+    <section class="showcase-hero" id="heroShowcase">
+        <div class="container showcase-inner">
+            <!-- تصنيفات سريعة للعرض (تتحمل من الأقسام) -->
+            <div class="showcase-tabs" id="showcaseTabs"></div>
+
+            <div class="showcase-grid">
+                <!-- العمود الأيمن: العنوان والوصف وزر الشراء -->
+                <div class="showcase-copy">
+                    <span class="showcase-badge" id="showcaseBadge">تشكيلة شتاء 2026</span>
+                    <h1 id="showcaseHeadline">ارتدِ الثقة.<br />حدّد أسلوبك.</h1>
+                    <p id="showcaseSub">قطع ستريت وير بخامات قطنية فاخرة وتصميمات عصرية تمنحك راحة وأناقة كل يوم.</p>
+                    <div class="showcase-cta-row">
+                        <button type="button" class="showcase-cta" id="showcaseAddBtn">
+                            <span>احصل على الإطلالة</span>
+                            <span class="cta-arrow">‹</span>
+                        </button>
+                        <a href="#products" class="showcase-browse-link">تصفح المتجر</a>
+                    </div>
+                </div>
+
+                <!-- العمود الأوسط: منصة العرض والحركة القوسية -->
+                <div class="showcase-stage" id="showcaseStage">
+                    <div class="showcase-garment-area" id="showcaseGarmentArea">
+                        <div class="garment-layer active" id="garmentLayerA"></div>
+                        <div class="garment-layer" id="garmentLayerB"></div>
+                        <div class="garment-floor-shadow"></div>
+                    </div>
+
+                    <div class="showcase-nav">
+                        <button type="button" class="showcase-arrow" id="showcasePrevBtn" aria-label="السابق">›</button>
+                        <button type="button" class="showcase-arrow" id="showcaseNextBtn" aria-label="التالي">‹</button>
+                    </div>
+
+                    <div class="showcase-tagline">
+                        أناقة أفضل.<br />إحساس أفضل.
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: السعر والمقاس ومعاينة القطعة التالية -->
+                <div class="showcase-meta">
+                    <div class="showcase-prices">
+                        <div class="showcase-price" id="showcasePrice">480 ج.م</div>
+                        <div class="showcase-old-price" id="showcaseOldPrice">620 ج.م</div>
+                    </div>
+
+                    <div class="showcase-size-wrap">
+                        <span class="showcase-size-label">اختر مقاسك</span>
+                        <div class="showcase-sizes" id="showcaseSizes"></div>
+                    </div>
+
+                    <button type="button" class="showcase-next-preview" id="showcaseNextPreview" title="القطعة التالية">
+                        <div class="next-preview-thumb" id="nextPreviewThumb"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+
+    <!-- الفلاتر والمنتجات -->
+    <main class="container main-section" id="products">
+        <div class="controls-bar">
+            <div class="categories" id="categoryButtons">
+                <!-- الأقسام بتتحمل تلقائي من api.js -->
+            </div>
+
+            <select id="sortSelect" class="sort-select">
+                <option value="default">الترتيب الافتراضي</option>
+                <option value="low">السعر: من الأقل للأعلى</option>
+                <option value="high">السعر: من الأعلى للأقل</option>
+            </select>
+        </div>
+
+        <!-- شبكة المنتجات -->
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- قسم خدمة العملاء والفوتر -->
+    <footer class="site-footer" id="support">
+        <div class="container footer-grid">
+            <!-- بيانات خدمة العملاء والسوشيال -->
+            <div class="footer-card">
+                <h3>خدمة العملاء والتواصل</h3>
+                <p class="footer-muted">محتاج مساعدة في مقاس أو طلب؟ تواصل معنا في أي وقت.</p>
+
+                <ul class="contact-list" id="contactInfoList"></ul>
+
+                <div class="social-links" id="socialLinks"></div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            جميع الحقوق محفوظة © 2026 AURA
+        </div>
+    </footer>
+
+    <!-- أيقونة الشكاوى العائمة -->
+    <button type="button" class="floating-complaint" id="openComplaintBtn" title="تقديم شكوى أو استفسار" aria-label="تقديم شكوى أو استفسار">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+    </button>
+
+    <!-- زرار واتساب عائم -->
+    <a href="#" target="_blank" rel="noopener" class="floating-wa" id="floatingWa" title="تواصل واتساب">
+        واتساب
+    </a>
+
+    <!-- سلة المشتريات الجانبية -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button class="close-btn" id="closeCartBtn">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-footer">
+            <div class="promo-box">
+                <input type="text" id="promoInput" placeholder="كود الخصم (جرب AURA20)" />
+                <button id="applyPromoBtn">تطبيق</button>
+            </div>
+            <div class="price-row">
+                <span>المجموع الفرعي:</span>
+                <span id="subtotalPrice">0 ج.م</span>
+            </div>
+            <div class="price-row">
+                <span>الشحن (مجاني فوق 1500):</span>
+                <span id="shippingPrice">0 ج.م</span>
+            </div>
+            <div class="price-row discount-row" id="discountRow" style="display: none;">
+                <span>الخصم (<span id="discountLabel">0%</span>):</span>
+                <span id="discountAmount">-0 ج.م</span>
+            </div>
+            <div class="price-row total-row">
+                <span>الإجمالي:</span>
+                <span id="totalPrice">0 ج.م</span>
+            </div>
+            <button class="btn-primary full-width" id="checkoutBtn">إتمام الطلب</button>
+        </div>
+    </aside>
+
+    <!-- نافذة المعاينة السريعة -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content qv-modal">
+            <div class="modal-header">
+                <h3>تفاصيل المنتج</h3>
+                <button class="close-btn" id="closeQuickViewBtn">&times;</button>
+            </div>
+            <div id="quickViewBody"></div>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تسجيل الدخول</h3>
+                <button class="close-btn" id="closeLoginBtn">&times;</button>
+            </div>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required />
+                <input type="password" id="loginPassword" placeholder="كلمة المرور" required />
+                <small class="auth-hint">حساب الأدمن: admin@aura.com / admin123</small>
+                <button type="submit" class="btn-primary full-width">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إتمام الطلب -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تأكيد الطلب</h3>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="checkoutForm">
+                <input type="text" id="customerName" placeholder="الاسم بالكامل" required />
+                <input type="tel" id="customerPhone" placeholder="رقم الموبايل" required />
+                <input type="text" id="customerAddress" placeholder="العنوان بالتفصيل" required />
+                <button type="submit" class="btn-primary full-width">تأكيد وإرسال الطلب</button>
+            </form>
+        </div>
+    </div>
+    <!-- نافذة تتبع الطلب -->
+    <div class="modal" id="trackOrderModal">
+        <div class="modal-content track-modal">
+            <div class="modal-header">
+                <h3>تتبع حالة طلبك</h3>
+                <button class="close-btn" id="closeTrackBtn">&times;</button>
+            </div>
+            <div class="track-body">
+                <form id="trackOrderForm" class="track-form">
+                    <input type="text" id="trackOrderInput" placeholder="اكتب رقم الطلب (مثال: 482910)" required />
+                    <button type="submit" class="btn-primary">بحث</button>
+                </form>
+                <div id="trackResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الشكاوى والمقترحات -->
+    <div class="modal" id="complaintModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تقديم شكوى أو استفسار</h3>
+                <button class="close-btn" id="closeComplaintBtn">&times;</button>
+            </div>
+            <form id="complaintForm" class="complaint-form">
+                <div class="row-2">
+                    <input type="text" id="compName" placeholder="الاسم" required />
+                    <input type="tel" id="compPhone" placeholder="رقم الموبايل" required />
+                </div>
+                <input type="text" id="compSubject" placeholder="عنوان الشكوى (مثال: تأخير طلب / استبدال)" required />
+                <textarea id="compMessage" rows="3" placeholder="اكتب تفاصيل الشكوى أو الاستفسار..." required></textarea>
+                <button type="submit" class="btn-primary full-width">إرسال الشكوى</button>
+            </form>
+        </div>
+    </div>
+    <!-- إشعار سريع -->
+    <div class="toast" id="toast"></div>
+
+    <script src="../sc/api.js"></script>
+    <script src="../sc/app.js"></script>
+</body>
+
+</html>

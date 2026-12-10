@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة تحكم AURA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style/style.css" />
+    <link rel="stylesheet" href="../style/admin.css" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">AURA<span>.</span> <small style="font-size:0.9rem;color:#9ca3af;">Admin</small></div>
+            <div class="nav-actions">
+                <a href="index.html" class="cart-btn" style="text-decoration:none;">العودة للمتجر</a>
+                <button class="cart-btn" id="adminLogoutBtn">تسجيل خروج</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-container">
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="productsTab">إدارة المنتجات</button>
+            <button class="tab-btn" data-tab="categoriesTab">الأقسام</button>
+            <button class="tab-btn" data-tab="offersTab">التخفيضات والعروض</button>
+            <button class="tab-btn" data-tab="supportTab">
+                الشكاوى والسوشيال (<span id="complaintsCount">0</span>)
+            </button>
+            <button class="tab-btn" data-tab="ordersTab">
+                الطلبات الواردة (<span id="pendingOrdersCount">0</span>)
+            </button>
+        </div>
+
+        <!-- تبويب المنتجات -->
+        <section class="tab-panel active" id="productsTab">
+            <div class="admin-grid">
+                <form class="admin-card" id="addProductForm">
+                    <h3 id="productFormTitle">إضافة منتج جديد</h3>
+                    <input type="hidden" id="editProductId" />
+                    <input type="text" id="pName" placeholder="اسم المنتج" required />
+                    <select id="pCategory" required></select>
+                    <div class="row-2">
+                        <input type="number" id="pPrice" placeholder="السعر الحالي (ج.م)" required />
+                        <input type="number" id="pOldPrice" placeholder="السعر قبل الخصم (اختياري)" />
+                    </div>
+                    <input type="text" id="pSizes" placeholder="المقاسات (مثال: S,M,L,XL)" value="M,L,XL" required />
+                    <input type="text" id="pColors" placeholder="الألوان Hex (مثال: #111111,#ffffff)"
+                        value="#111111,#d4af37" />
+                    <input type="url" id="pImageUrl" placeholder="رابط الصورة (URL)" />
+                    <label class="file-label">
+                        أو ارفع صورة من جهازك (اختياري وقت التعديل):
+                        <input type="file" id="pImageFile" accept="image/*" />
+                    </label>
+
+                    <!-- أداة إزالة الخلفية ومعاينة الصورة -->
+                    <div class="bg-remover-box" id="bgRemoverBox" style="display: none;">
+                        <div class="bg-preview-wrap">
+                            <img id="pImagePreview" alt="معاينة الصورة" />
+                        </div>
+                        <div class="bg-tools">
+                            <label class="bg-slider-label">
+                                <span>حساسية إزالة الخلفية: <strong id="bgToleranceVal">38</strong></span>
+                                <input type="range" id="bgTolerance" min="10" max="95" value="38" />
+                            </label>
+                            <div class="bg-btns">
+                                <button type="button" class="bg-action-btn" id="removeBgBtn">✨ إزالة الخلفية</button>
+                                <button type="button" class="bg-reset-btn" id="restoreBgBtn" style="display: none;">استرجاع الأصل</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <textarea id="pDesc" rows="3" placeholder="وصف المنتج"></textarea>
+                    <div class="row-2 showcase-admin-row">
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="pShowcase" checked />
+                            <span>عرض في الواجهة المتحركة</span>
+                        </label>
+                        <label class="color-pick-label">
+                            <span>لون الخلفية:</span>
+                            <input type="color" id="pShowcaseColor" value="#1f2937" />
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary full-width" id="saveProductBtn">حفظ المنتج</button>
+                        <button type="button" class="cancel-edit-btn" id="cancelEditBtn"
+                            style="display: none;">إلغاء</button>
+                    </div>
+                </form>
+                <div class="admin-card">
+                    <h3>المنتجات الحالية (<span id="productsCount">0</span>)</h3>
+                    <div class="admin-list" id="adminProductsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تبويب الأقسام -->
+        <section class="tab-panel" id="categoriesTab">
+            <div class="admin-grid">
+                <form class="admin-card" id="addCategoryForm">
+                    <h3 id="categoryFormTitle">إضافة قسم جديد</h3>
+                    <input type="hidden" id="editCategorySlug" />
+                    <input type="text" id="cLabel" placeholder="اسم القسم بالعربي (مثال: أحذية)" required />
+                    <input type="text" id="cSlug" placeholder="المعرّف بالإنجليزي (اختياري - مثال: shoes)" />
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary full-width" id="saveCategoryBtn">إضافة القسم</button>
+                        <button type="button" class="cancel-edit-btn" id="cancelCatEditBtn"
+                            style="display: none;">إلغاء</button>
+                    </div>
+                </form>
+
+                <div class="admin-card">
+                    <h3>الأقسام الحالية (<span id="categoriesCount">0</span>)</h3>
+                    <div class="admin-list" id="adminCategoriesList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تبويب التخفيضات والعروض -->
+        <section class="tab-panel" id="offersTab">
+            <div class="admin-grid">
+                <form class="admin-card" id="bannerForm">
+                    <h3>شريط العروض العلوي</h3>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="bannerActive" />
+                        <span>تفعيل شريط العروض في أعلى المتجر</span>
+                    </label>
+                    <input type="text" id="bannerText" placeholder="نص العرض (مثال: خصم 30% لنهاية الأسبوع!)" />
+                    <button type="submit" class="btn-primary full-width">تحديث العرض</button>
+                </form>
+
+                <div class="admin-card">
+                    <h3>أكواد الخصم (Promo Codes)</h3>
+                    <form class="promo-form" id="addPromoForm">
+                        <input type="text" id="promoCode" placeholder="الكود (مثال: SALE30)" required />
+                        <input type="number" id="promoPercent" placeholder="النسبة %" min="1" max="90" required />
+                        <button type="submit" class="btn-primary">إضافة</button>
+                    </form>
+                    <div class="admin-list" id="adminPromosList"></div>
+                </div>
+            </div>
+        </section>
+        <!-- تبويب خدمة العملاء والشكاوى والسوشيال -->
+        <section class="tab-panel" id="supportTab">
+            <div class="admin-grid">
+                <form class="admin-card" id="settingsForm">
+                    <h3>تعديل خدمة العملاء ولينكات السوشيال</h3>
+                    <input type="text" id="sWhatsapp" placeholder="رقم الواتساب بكود الدولة (مثال: 201012345678)" />
+                    <input type="text" id="sPhone" placeholder="رقم خدمة العملاء" />
+                    <input type="email" id="sEmail" placeholder="بريد خدمة العملاء" />
+                    <input type="text" id="sHours" placeholder="مواعيد العمل" />
+                    <input type="url" id="sFacebook" placeholder="رابط صفحة فيسبوك" />
+                    <input type="url" id="sInstagram" placeholder="رابط حساب إنستجرام" />
+                    <input type="url" id="sTiktok" placeholder="رابط حساب تيك توك" />
+                    <button type="submit" class="btn-primary full-width">حفظ التعديلات</button>
+                </form>
+
+                <div class="admin-card">
+                    <h3>الشكاوى الواردة</h3>
+                    <div class="admin-list" id="adminComplaintsList"></div>
+                </div>
+            </div>
+        </section>
+        <!-- تبويب الطلبات الواردة -->
+        <section class="tab-panel" id="ordersTab">
+            <div class="orders-stats">
+                <div class="stat-box">
+                    <span>إجمالي الطلبات</span>
+                    <strong id="statTotalOrders">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>قيد المراجعة</span>
+                    <strong id="statPendingOrders">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>إجمالي المبيعات (غير الملغاة)</span>
+                    <strong id="statTotalRevenue">0 ج.م</strong>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="orders-header-bar">
+                    <h3>سجل الطلبات</h3>
+                    <select id="orderStatusFilter" class="order-filter-select">
+                        <option value="all">كل الحالات</option>
+                        <option value="قيد المراجعة">قيد المراجعة</option>
+                        <option value="جاري التجهيز">جاري التجهيز</option>
+                        <option value="تم الشحن">تم الشحن</option>
+                        <option value="تم التسليم">تم التسليم</option>
+                        <option value="ملغي">ملغي</option>
+                    </select>
+                </div>
+                <div class="orders-list" id="adminOrdersList"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="../sc/api.js"></script>
+    <script src="../sc/admin.js"></script>
+</body>
+
+</html>
